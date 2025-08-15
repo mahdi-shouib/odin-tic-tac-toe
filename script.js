@@ -78,7 +78,7 @@ function Player(name, symbol) {
     const getScore = () => score;
     const addScore = () => score++;
 
-    let canPlay = true;
+    let canPlay = false;
 
     const isPlayerTurn = () => canPlay;
     const makePlayerTurn = () => canPlay = true;
