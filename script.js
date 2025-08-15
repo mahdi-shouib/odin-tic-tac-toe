@@ -57,7 +57,16 @@ function Gameboard(current) {
         ];
     }
 
-    return { getCurrentState, mark, getStatusCode, clear };
+    function isBoardFull() {
+        for (let i = 0; i < 3; i++) {
+            if (board[i].filter(cell => cell !== '').length > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    return { getCurrentState, mark, getStatusCode, clear, isBoardFull };
 }
 
 function Player(name, symbol) {
