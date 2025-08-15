@@ -62,10 +62,17 @@ function Gameboard(current) {
 
 function Player(name, symbol) {
 
+    let score = 0;
+
+    const getSymbol = () => symbol;
+
+    const getScore = () => score;
+    const addScore = () => score++;
+
     function playRound(x, y) {
         if (board.getCurrentState()[x][y]) return "Error: Cell already used";
         board.mark(x, y, symbol);
     }
 
-    return { name, symbol, playRound }
+    return { name, getSymbol, playRound, getScore, addScore }
 }
