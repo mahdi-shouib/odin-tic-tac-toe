@@ -59,3 +59,13 @@ function Gameboard(current) {
 
     return { getCurrentState, mark, getStatusCode, clear };
 }
+
+function Player(name, symbol) {
+
+    function playRound(x, y) {
+        if (board.getCurrentState()[x][y]) return "Error: Cell already used";
+        board.mark(x, y, symbol);
+    }
+
+    return { name, symbol, playRound }
+}
