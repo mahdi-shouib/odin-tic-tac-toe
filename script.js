@@ -155,3 +155,21 @@ function Game(board, player1, player2) {
 
     return { newGame, startGame }
 }
+
+document.querySelector('form').onsubmit = function (e) {
+    e.preventDefault();
+
+    const player1 = new Player(`${e.target['player1-name'].value}`, 'X');
+    const player2 = new Player(`${e.target['player2-name'].value}`, 'O');
+    
+    document.querySelector('#player1').textContent = `${player1.getName()}: 0`;
+    document.querySelector('#player2').textContent = `${player2.getName()}: 0`;
+
+    const game = new Game(new Gameboard(), player1, player2);
+    game.newGame();
+
+    document.querySelector('#round').onclick = function() {
+        game.startGame();
+        document.querySelector('#result').textContent = '';
+    }
+}
