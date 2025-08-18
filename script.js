@@ -73,6 +73,8 @@ function Player(name, symbol) {
 
     let score = 0;
 
+    const getName = () => name;
+
     const getSymbol = () => symbol;
 
     const getScore = () => score;
@@ -92,7 +94,7 @@ function Player(name, symbol) {
         return 1;
     }
 
-    return { name, getSymbol, playRound, getScore, resetScore, addScore, getPlayerTurn, makePlayerTurn, makeCantPlay }
+    return { getName, getSymbol, playRound, getScore, resetScore, addScore, getPlayerTurn, makePlayerTurn, makeCantPlay }
 }
 
 function Game(board, player1, player2) {
