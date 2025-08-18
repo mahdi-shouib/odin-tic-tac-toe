@@ -19,9 +19,12 @@
             Player 2 Name:
             <input id="player2-name" type="text" required autocomplete="off">
         </div>
-        <input type="submit" value="New Game">
+        <input id="submit" type="submit" value="New Game">
+        <input id="round" type="button" value="New Round">
     </form>
     <main>
+        <div id="player1"></div>
+        <div id="player2"></div>
         <div>
             <button class="tile" data-x="0" data-y="0"></button>
             <button class="tile" data-x="0" data-y="1"></button>
@@ -37,6 +40,7 @@
             <button class="tile" data-x="2" data-y="1"></button>
             <button class="tile" data-x="2" data-y="2"></button>
         </div>
+        <span id="result"></span>
     </main>
 </body>
 

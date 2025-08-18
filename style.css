@@ -20,8 +20,16 @@ div {
     display: flex;
 }
 
-input[type="submit"] {
+input {
     padding: 5px;
+}
+
+form > div {
+    align-items: center;
+}
+
+span {
+    margin-top: 15px;
 }
 
 .tile {
