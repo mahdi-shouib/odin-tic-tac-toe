@@ -92,5 +92,5 @@ function Player(name, symbol) {
         return 1;
     }
 
-    return { name, getSymbol, playRound, getScore, addScore, isPlayerTurn, makePlayerTurn }
+    return { name, getSymbol, playRound, getScore, resetScore, addScore, getPlayerTurn, makePlayerTurn, makeCantPlay }
 }
