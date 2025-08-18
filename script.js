@@ -59,7 +59,7 @@ function Gameboard(current) {
 
     function isBoardFull() {
         for (let i = 0; i < 3; i++) {
-            if (board[i].filter(cell => cell !== '').length > 0) {
+            if (board[i].filter(cell => cell === '').length > 0) {
                 return false;
             }
         }
