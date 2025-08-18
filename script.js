@@ -102,21 +102,24 @@ function Game(board, player1, player2) {
     let gameEnded = false;
     
     function newGame() {
-        gameEnded = false;
         board.clear();
         player1.resetScore();
         player2.resetScore();
         player1.makePlayerTurn();
         player2.makeCantPlay();
+
+        startGame();
     }
 
     function startGame() {
-        
-        newGame();
+        gameEnded = false;
         
         document.querySelectorAll('.tile').forEach(tile => {
+            board.clear();
+            player1.makePlayerTurn();
+            player2.makeCantPlay();
             tile.textContent = '';
-            tile.addEventListener('click', function() {
+            tile.onclick = function() {
                 if (gameEnded) return;
                 const x = this.dataset.x;
                 const y = this.dataset.y;
