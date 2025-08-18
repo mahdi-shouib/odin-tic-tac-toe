@@ -94,3 +94,53 @@ function Player(name, symbol) {
 
     return { name, getSymbol, playRound, getScore, resetScore, addScore, getPlayerTurn, makePlayerTurn, makeCantPlay }
 }
+
+function Game(board, player1, player2) {
+    
+    let gameEnded = false;
+    
+    function newGame() {
+        gameEnded = false;
+        board.clear();
+        player1.resetScore();
+        player2.resetScore();
+        player1.makePlayerTurn();
+        player2.makeCantPlay();
+    }
+
+    function startGame() {
+        
+        newGame();
+        
+        document.querySelectorAll('.tile').forEach(tile => {
+            tile.textContent = '';
+            tile.addEventListener('click', function() {
+                if (gameEnded) return;
+                const x = this.dataset.x;
+                const y = this.dataset.y;
+                if (player1.getPlayerTurn()) {
+                    if (player1.playRound(x, y, board)) {
+                        this.textContent = player1.getSymbol();
+                        player2.makePlayerTurn();
+                    }
+                } else if (player2.getPlayerTurn()) {
+                    if(player2.playRound(x, y, board)) {
+                        this.textContent = player2.getSymbol();
+                        player1.makePlayerTurn();
+                    }
+                }
+                if (board.isBoardFull() || board.getStatusCode() !== 0) {
+                    const states = {
+                        0: 'Draw!',
+                        1: `${player1.name} Wins!`,
+                        2: `${player2.name} Wins!`,
+                    }
+                    console.log(states[board.getStatusCode()]);
+                    gameEnded = true;
+                }
+            })
+        })
+    }
+
+    return { newGame, startGame }
+}
