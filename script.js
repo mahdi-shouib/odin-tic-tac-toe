@@ -76,18 +76,20 @@ function Player(name, symbol) {
     const getSymbol = () => symbol;
 
     const getScore = () => score;
+    const resetScore = () => score = 0;
     const addScore = () => score++;
 
     let canPlay = false;
 
-    const isPlayerTurn = () => canPlay;
+    const getPlayerTurn = () => canPlay;
     const makePlayerTurn = () => canPlay = true;
+    const makeCantPlay = () => canPlay = false;
 
     function playRound(x, y, board) {
-        if (!canPlay) return `Error: Not ${name} turn`;
-        if (board.getCurrentState()[x][y]) return "Error: Cell already used";
+        if (!canPlay || board.getCurrentState()[x][y]) return 0;
         board.mark(x, y, symbol);
         canPlay = false;
+        return 1;
     }
 
     return { name, getSymbol, playRound, getScore, addScore, isPlayerTurn, makePlayerTurn }
