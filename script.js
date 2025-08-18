@@ -135,17 +135,23 @@ function Game(board, player1, player2) {
                     }
                 }
                 if (board.isBoardFull() || board.getStatusCode() !== 0) {
-                    const states = {
-                        0: 'Draw!',
-                        1: `${player1.name} Wins!`,
-                        2: `${player2.name} Wins!`,
+                    if (board.getStatusCode() === 1) {
+                        document.querySelector('#result').textContent = `${player1.getName()} Wins!`;
+                        player1.addScore();
                     }
-                    console.log(states[board.getStatusCode()]);
+                    else if (board.getStatusCode() === 2) {
+                        document.querySelector('#result').textContent = `${player2.getName()} Wins!`;
+                        player2.addScore();
+                    } else {
+                        document.querySelector('#result').textContent = 'Draw!';
+                    }
+                    document.querySelector('#player1').textContent = `${player1.getName()}: ${player1.getScore()}`;
+                    document.querySelector('#player2').textContent = `${player2.getName()}: ${player2.getScore()}`;
                     gameEnded = true;
                 }
-            })
-        })
-    }
+            }
+        }
+    )}
 
     return { newGame, startGame }
 }
